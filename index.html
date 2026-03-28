@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasmania Hiking 檢查清單</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fef9ef;
+    --warm-brown: #8b5e3c;
+    --rust: #c0603a;
+    --forest: #4a7c59;
+    --forest-light: #6ea07a;
+    --sky: #7bb8d4;
+    --sky-light: #b8dce8;
+    --sand: #e8d5a3;
+    --sand-light: #f5ecd4;
+    --olive: #7a8c3e;
+    --checked-bg: #d4edda;
+    --checked-border: #6ea07a;
+    --shadow: rgba(139,94,60,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--cream);
+    font-family: 'Noto Sans TC', 'Nunito', sans-serif;
+    background-image:
+      radial-gradient(ellipse at 10% 10%, rgba(123,184,212,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(110,160,122,0.15) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238b5e3c' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ─── HEADER ─── */
+  .hero {
+    background: linear-gradient(135deg, #3d6b52 0%, #4a7c59 40%, #5a9070 100%);
+    color: white;
+    text-align: center;
+    padding: 48px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,120 L0,120 Z' fill='%23fef9ef' fill-opacity='0.08'/%3E%3C/svg%3E");
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    bottom: 0; height: 60px;
+  }
+  .hero-animals {
+    font-size: 2rem;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    opacity: 0.88;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .trip-badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+  .badge .emoji { margin-right: 4px; }
+  .progress-wrap {
+    max-width: 400px; margin: 0 auto;
+  }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;
+    opacity: 0.9;
+  }
+  .progress-bar {
+    height: 12px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f5ecd4, #e8d5a3);
+    border-radius: 6px;
+    transition: width 0.4s ease;
+    min-width: 4px;
+  }
+
+  /* ─── NAV TABS ─── */
+  .tab-nav {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    padding: 20px 16px 0;
+    position: sticky; top: 0; z-index: 50;
+    background: var(--cream);
+    border-bottom: 2px solid var(--sand);
+  }
+  .tab-btn {
+    background: white;
+    border: 2px solid var(--sand);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--warm-brown);
+    transition: all 0.2s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .tab-btn:hover { border-color: var(--forest); color: var(--forest); }
+  .tab-btn.active {
+    background: var(--forest);
+    color: white;
+    border-color: var(--forest);
+    box-shadow: 0 3px 10px rgba(74,124,89,0.3);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  .tab-section { display: none; animation: fadeIn 0.3s ease; }
+  .tab-section.visible { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 28px 0 14px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(74,124,89,0.3);
+  }
+  .section-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--warm-brown);
+  }
+  .section-title .en { font-size: 0.9rem; color: var(--forest); font-weight: 700; margin-left: 6px; }
+
+  /* ─── CHECKLIST CARD ─── */
+  .checklist-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 2px solid var(--sand);
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  .checklist-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--forest-light);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed var(--sand);
+  }
+
+  /* ─── CHECKLIST ITEM ─── */
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+  .check-item:hover { background: var(--sand-light); }
+  .check-item.checked {
+    background: var(--checked-bg);
+    border-color: var(--checked-border);
+  }
+  .check-item.checked .item-name { text-decoration: line-through; color: #888; }
+  .checkbox {
+    width: 22px; height: 22px;
+    border: 2px solid var(--sand);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    background: white;
+  }
+  .check-item.checked .checkbox {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: white;
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .item-name { font-size: 0.95rem; font-weight: 600; color: #333; }
+  .item-note { font-size: 0.78rem; color: #888; margin-top: 1px; }
+  .item-qty {
+    font-size: 0.78rem; font-weight: 700;
+    color: white;
+    background: var(--rust);
+    border-radius: 10px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+  .priority-must {
+    font-size: 0.7rem; font-weight: 700;
+    color: var(--rust);
+    border: 1.5px solid var(--rust);
+    border-radius: 8px;
+    padding: 1px 6px;
+  }
+
+  /* ─── ITINERARY ─── */
+  .day-card {
+    background: white;
+    border-radius: 18px;
+    border: 2px solid var(--sand);
+    box-shadow: 0 4px 16px var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .day-card:hover { transform: translateY(-2px); }
+  .day-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-dot {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+    font-family: 'Nunito', sans-serif;
+  }
+  .day-dot .day-num { font-size: 1rem; line-height: 1; }
+  .day-dot .day-label { font-size: 0.6rem; letter-spacing: 1px; opacity: 0.9; }
+  .day-info { flex: 1; }
+  .day-title { font-size: 1.05rem; font-weight: 800; color: var(--warm-brown); }
+  .day-date { font-size: 0.82rem; color: #888; margin-top: 2px; }
+  .day-arrow { font-size: 1.1rem; color: #bbb; transition: transform 0.3s; }
+  .day-card.open .day-arrow { transform: rotate(90deg); }
+  .day-body {
+    display: none;
+    padding: 0 20px 18px;
+    border-top: 1.5px dashed var(--sand);
+  }
+  .day-card.open .day-body { display: block; animation: fadeIn 0.25s ease; }
+  .day-detail { font-size: 0.92rem; color: #555; line-height: 1.7; margin-top: 12px; }
+  .day-detail strong { color: var(--warm-brown); }
+  .hut-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .hut-tag {
+    background: var(--sky-light);
+    border: 1.5px solid var(--sky);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2a6480;
+  }
+
+  /* ─── WEATHER TABLE ─── */
+  .weather-card {
+    background: white;
+    border-radius: 18px;
+    border: 2px solid var(--sand);
+    box-shadow: 0 4px 16px var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .weather-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1.5px solid var(--sand-light);
+    padding: 14px 18px;
+    align-items: center;
+    gap: 8px;
+  }
+  .weather-row:last-child { border-bottom: none; }
+  .weather-row.header {
+    background: var(--forest);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .weather-row:not(.header):hover { background: var(--sand-light); }
+  .weather-location { font-weight: 700; color: var(--warm-brown); }
+  .weather-temp { font-size: 0.88rem; color: #555; }
+  .temp-badge {
+    display: inline-block;
+    background: var(--sky-light);
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #2a6480;
+  }
+  .temp-badge.cold { background: #d4e8f5; color: #1a4a6e; }
+  .temp-badge.warm { background: #fde9d4; color: #7a3e1a; }
+
+  /* ─── TIPS CARD ─── */
+  .tip-card {
+    background: linear-gradient(135deg, #fff8ee, #fffdf5);
+    border: 2px solid #f0d9a8;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(192,96,58,0.08);
+  }
+  .tip-card h3 {
+    font-size: 1rem; font-weight: 800;
+    color: var(--rust);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tip-list { list-style: none; }
+  .tip-list li {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    color: #555;
+    display: flex; gap: 8px;
+    border-bottom: 1px dotted #f0d9a8;
+  }
+  .tip-list li:last-child { border-bottom: none; }
+  .tip-list li::before { content: '•'; color: var(--rust); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 30px 16px 10px;
+    color: #b0907a;
+    font-size: 0.82rem;
+  }
+  .footer .animals { font-size: 1.5rem; margin-bottom: 4px; }
+
+  /* ─── RESET BTN ─── */
+  .reset-btn {
+    background: white;
+    border: 2px solid var(--rust);
+    color: var(--rust);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 16px auto 0;
+    display: block;
+    transition: all 0.2s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .reset-btn:hover { background: var(--rust); color: white; }
+
+  @media(max-width:600px){
+    .weather-row { grid-template-columns: 1fr 1fr; font-size:0.82rem; }
+    .weather-row .weather-outfit { display: none; }
+    .tab-btn { padding: 7px 12px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-animals">🦘 🌿 🐨 🦜 🪤</div>
+  <h1>Tasmania Hiking 檢查清單</h1>
+  <div class="hero-sub">Overland Track • 4/2 – 4/13</div>
+  <div class="trip-badges">
+    <div class="badge"><span class="emoji">✈️</span>台北 → 墨爾本 → 朗瑟斯頓</div>
+    <div class="badge"><span class="emoji">🏔️</span>Overland Track 4/5–4/10</div>
+    <div class="badge"><span class="emoji">🏙️</span>Hobart 城市 4/10–4/13</div>
+    <div class="badge"><span class="emoji">📅</span>12 天行程</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>打包進度</span>
+      <span id="progress-text">0 / 48 完成</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('checklist')">📋 打包清單</button>
+  <button class="tab-btn" onclick="showTab('itinerary')">🗺️ 行程總覽</button>
+  <button class="tab-btn" onclick="showTab('weather')">🌤️ 天氣穿搭</button>
+  <button class="tab-btn" onclick="showTab('tips')">💡 行前提醒</button>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ TAB: CHECKLIST ═══════════ -->
+<div class="tab-section visible" id="tab-checklist">
+
+  <!-- 隨身行李 -->
+  <div class="section-header">
+    <div class="section-icon">🎒</div>
+    <div class="section-title">隨身行李 <span class="en">Flight Bag</span></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-card-title">證件 / 票券 / 電子用品</div>
+    <div id="carry-on-list"></div>
+  </div>
+
+  <!-- 托運行李 -->
+  <div class="section-header">
+    <div class="section-icon">🧳</div>
+    <div class="section-title">托運行李 <span class="en">Checked Luggage</span></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-card-title">分裝 / 盥洗 / 整理</div>
+    <div id="checked-list"></div>
+  </div>
+
+  <!-- Overland Track -->
+  <div class="section-header">
+    <div class="section-icon">⛰️</div>
+    <div class="section-title">Overland Track 健行裝 <span class="en">Hiking Gear</span></div>
+  </div>
+  <div class="checklist-card" id="hike-card-1">
+    <div class="checklist-card-title">必備衣物 / 裝備</div>
+    <div id="hiking-list-1"></div>
+  </div>
+  <div class="checklist-card" id="hike-card-2">
+    <div class="checklist-card-title">安全 / 日間用品</div>
+    <div id="hiking-list-2"></div>
+  </div>
+
+  <!-- Hobart 城市 -->
+  <div class="section-header">
+    <div class="section-icon">🏙️</div>
+    <div class="section-title">Hobart 城市裝 <span class="en">City Bag</span></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-card-title">衣物 / 鞋類</div>
+    <div id="city-list"></div>
+  </div>
+
+  <!-- 出發前提醒 -->
+  <div class="section-header">
+    <div class="section-icon">✅</div>
+    <div class="section-title">出發前確認 <span class="en">Pre-departure</span></div>
+  </div>
+  <div class="checklist-card">
+    <div class="checklist-card-title">裝備確認 / 文件 / 健康</div>
+    <div id="pre-list"></div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">🔄 重置所有勾選</button>
+</div>
+
+<!-- ═══════════ TAB: ITINERARY ═══════════ -->
+<div class="tab-section" id="tab-itinerary">
+  <div class="section-header" style="margin-top:8px">
+    <div class="section-icon">✈️</div>
+    <div class="section-title">完整行程 <span class="en">Full Itinerary</span></div>
+  </div>
+  <div id="itinerary-list"></div>
+</div>
+
+<!-- ═══════════ TAB: WEATHER ═══════════ -->
+<div class="tab-section" id="tab-weather">
+  <div class="section-header" style="margin-top:8px">
+    <div class="section-icon">🌤️</div>
+    <div class="section-title">天氣與穿搭 <span class="en">Weather & Outfit</span></div>
+  </div>
+  <div class="weather-card">
+    <div class="weather-row header">
+      <div>地點</div>
+      <div>溫度 / 體感</div>
+      <div>穿搭建議</div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-location">✈️ 朗瑟斯頓<br><small style="color:#aaa">Launceston 4/3–4/4</small></div>
+      <div><span class="temp-badge">9–19°C</span><br><small style="color:#888">早晚偏涼</small></div>
+      <div class="weather-outfit" style="font-size:0.85rem;color:#555">薄內層 + 薄保暖層 + 外套<br><small style="color:#aaa">落地不要只穿短袖</small></div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-location">⛰️ Overland Track<br><small style="color:#aaa">搖籃山 4/5–4/10</small></div>
+      <div><span class="temp-badge cold">4–11°C</span><br><small style="color:#888">風雨濕冷</small></div>
+      <div class="weather-outfit" style="font-size:0.85rem;color:#555">排汗底層 + 保暖中層 + 防水外層<br><small style="color:#aaa">山區標準分層</small></div>
+    </div>
+    <div class="weather-row">
+      <div class="weather-location">🏙️ Hobart<br><small style="color:#aaa">荷巴特 4/10–4/13</small></div>
+      <div><span class="temp-badge warm">12–21°C</span><br><small style="color:#888">城市舒適</small></div>
+      <div class="weather-outfit" style="font-size:0.85rem;color:#555">長袖 / 薄內層 + 輕外套<br><small style="color:#aaa">白天輕便，晚上加外套</small></div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <h3>🧅 分層穿搭核心原則</h3>
+    <ul class="tip-list">
+      <li>底層：排汗速乾 Merino 或化纖材質，絕對不穿棉</li>
+      <li>中層：Fleece 或羊毛保暖層，停下來或晚上穿</li>
+      <li>外層：防水防風外套（主辦提供）+ 防水雨褲</li>
+      <li>配件：毛帽、手套、Buff 缺一不可</li>
+      <li>鞋子：穿熟的登山靴 + 長綁腿 Gaiters 保護</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════ TAB: TIPS ═══════════ -->
+<div class="tab-section" id="tab-tips">
+  <div class="section-header" style="margin-top:8px">
+    <div class="section-icon">⚠️</div>
+    <div class="section-title">行前提醒 <span class="en">Important Notes</span></div>
+  </div>
+  <div class="tip-card">
+    <h3>📦 打包策略</h3>
+    <ul class="tip-list">
+      <li>登山裝與城市裝完全分開打包，到 Walker's Base 方便整理</li>
+      <li>防水袋、壓縮袋、塑膠袋多備幾個，濕衣物分類很重要</li>
+      <li>必帶物品絕不放托運（護照、藥品、充電線）</li>
+      <li>液體類盥洗用品注意飛機 100ml 限制</li>
+    </ul>
+  </div>
+  <div class="tip-card">
+    <h3>⛰️ Overland Track 特別提醒</h3>
+    <ul class="tip-list">
+      <li>登山靴必須穿熟！4 月初絕對不要穿新鞋</li>
+      <li>澳洲 4 月山區四季如冬，羽絨外套非常值得帶</li>
+      <li>水瓶 / 水袋總容量至少 2L，山上水源不一定充足</li>
+      <li>頭燈需 300 lumens 以上，記得帶備用電池或充電線</li>
+      <li>登山鞋底泥土與種子出發前必須清潔（防止外來物種）</li>
+    </ul>
+  </div>
+  <div class="tip-card">
+    <h3>✈️ 交通提醒</h3>
+    <ul class="tip-list">
+      <li>4/2 台北出發，轉墨爾本後飛朗瑟斯頓（4/3 抵達）</li>
+      <li>4/11-12 荷巴特搭荷巴特接駁車</li>
+      <li>4/3 國內航班（墨爾本 → 朗瑟斯頓）</li>
+      <li>eSIM / 漫遊方案出發前確認，轉機時比較安心</li>
+    </ul>
+  </div>
+  <div class="tip-card">
+    <h3>🏥 健康 / 安全</h3>
+    <ul class="tip-list">
+      <li>個人藥品、EpiPen、消炎止痛必須隨身攜帶</li>
+      <li>出發前修短指甲、準備水泡貼（多日徒步很重要！）</li>
+      <li>旅遊保險確認承保登山活動範圍</li>
+      <li>機票、保險、住宿資料手機離線備份</li>
+    </ul>
+  </div>
+  <div class="tip-card">
+    <h3>🦘 Tasmania 小知識</h3>
+    <ul class="tip-list">
+      <li>Overland Track 全長約 65km，需 6 天完成</li>
+      <li>沿途可能看到袋熊（Wombat）、袋獾（Tasmanian Devil）</li>
+      <li>4 月為南半球秋季，日落約 18:30，頭燈必備</li>
+      <li>Cradle Mountain 海拔 1,545m，天氣變化快</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <div class="animals">🦘 🐨 🦜 🪤 🦡</div>
+  Tasmania Hiking 2026 • Overland Track Adventure
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────
+const checklistData = {
+  carryOn: [
+    { id:'c1', name:'護照', note:'護照效期確認，含機票、保險、住宿資料', qty:'1', priority:'必帶' },
+    { id:'c2', name:'信用卡 / 金融卡 / 澳幣', note:'至少 2 張卡分開放', qty:'1組', priority:'必帶' },
+    { id:'c3', name:'手機', note:'預先下載離線文件', qty:'1', priority:'必帶' },
+    { id:'c4', name:'行動電源', note:'飛機與轉場都很實用', qty:'1', priority:'高' },
+    { id:'c5', name:'充電線 / 轉接頭（澳規 I 型）', note:'澳洲插頭 I 型', qty:'1組', priority:'高' },
+    { id:'c6', name:'每日藥品 / 常備藥', note:'不要放托運！', qty:'1組', priority:'必帶' },
+    { id:'c7', name:'機上保暖外套', note:'早晚偏涼，機艙冷', qty:'1', priority:'高' },
+    { id:'c8', name:'備用內衣褲 / 薄上衣', note:'托運延誤時可撐一天', qty:'1套', priority:'中' },
+    { id:'c9', name:'空水瓶', note:'過安檢後裝水', qty:'1', priority:'中' },
+  ],
+  checked: [
+    { id:'l1', name:'城市衣物包', note:'與健行衣物分開', qty:'1包', priority:'高' },
+    { id:'l2', name:'健行主裝備包', note:"到 Walker's Base 好整理", qty:'1包', priority:'高' },
+    { id:'l3', name:'Hut 用輕便鞋 / 拖鞋', note:'晚上換穿，腳放鬆', qty:'1雙', priority:'中' },
+    { id:'l4', name:'快乾毛巾', note:'輕量快乾', qty:'1', priority:'中' },
+    { id:'l5', name:'個人盥洗用品', note:'液體注意飛機限制', qty:'1包', priority:'中' },
+    { id:'l6', name:'防水袋 / 壓縮袋 / 塑膠袋', note:'濕衣與分類很有用', qty:'數個', priority:'高' },
+  ],
+  hiking1: [
+    { id:'h1', name:'穿熟的登山靴 + 綁腿', note:'最重要！不要穿新鞋', qty:'1雙', priority:'必帶' },
+    { id:'h2', name:'防水外套 / 雨衣', note:'主辦會提供，確認是否用自己的', qty:'1', priority:'必帶' },
+    { id:'h3', name:'防水雨褲', note:'官方 gear list 強調必備', qty:'1', priority:'必帶' },
+    { id:'h4', name:'Fleece / 羊毛保暖中層', note:'停下來或晚上穿', qty:'1', priority:'必帶' },
+    { id:'h5', name:'羽絨或化纖外套', note:'4 月初很值得帶', qty:'1', priority:'高' },
+    { id:'h6', name:'Merino / 排汗長袖底層', note:'絕對不要棉！', qty:'2–3件', priority:'必帶' },
+    { id:'h7', name:'美麗諾排汗內裡', note:'快乾保暖', qty:'2套', priority:'必帶' },
+    { id:'h8', name:'健行褲', note:'快乾材質', qty:'1–2件', priority:'高' },
+    { id:'h9', name:'晚間保暖長褲', note:'Hut 內穿', qty:'1', priority:'高' },
+    { id:'h10', name:'毛帽 / Buff', note:'防風保暖必備', qty:'1', priority:'必帶' },
+    { id:'h11', name:'手套', note:'風雨時很重要', qty:'1雙', priority:'必帶' },
+    { id:'h12', name:'長綁腿 Gaiters', note:'泥地與植被保護', qty:'1', priority:'高' },
+    { id:'h13', name:'羊毛健行襪', note:'輪替穿', qty:'3雙', priority:'必帶' },
+  ],
+  hiking2: [
+    { id:'h14', name:'水瓶 / 水袋', note:'總容量至少 2L', qty:'2L+', priority:'必帶' },
+    { id:'h15', name:'頭燈（300 lumens+）', note:'含備用電池或充電線', qty:'1', priority:'必帶' },
+    { id:'h16', name:'乾洗手', note:'白天自帶', qty:'1小瓶', priority:'高' },
+    { id:'h17', name:'個人藥品 / EpiPen / 消炎止痛', note:'務必隨身攜帶', qty:'1組', priority:'必帶' },
+    { id:'h18', name:'遮陽帽 + 防曬', note:'山區也有 UV', qty:'1組', priority:'高' },
+    { id:'h19', name:'登山杖', note:'泥地、岩地很好用', qty:'1對', priority:'高' },
+    { id:'h20', name:'可壓縮 Day Pack', note:'裝日間小物', qty:'1', priority:'中' },
+  ],
+  city: [
+    { id:'ci1', name:'乾淨上衣', note:'走完步道後換穿', qty:'1–2件', priority:'高' },
+    { id:'ci2', name:'城市長褲 / 休閒褲', note:'早晚偏涼', qty:'1', priority:'中' },
+    { id:'ci3', name:'薄保暖層', note:'晚餐與早晨使用', qty:'1', priority:'高' },
+    { id:'ci4', name:'城市休閒鞋', note:'若不想一直穿登山鞋', qty:'1雙', priority:'中' },
+  ],
+  pre: [
+    { id:'p1', name:'機票 / 保險 / 住宿離線備份', note:'手機可離線開啟', qty:'完成', priority:'必帶' },
+    { id:'p2', name:'登山鞋清潔完成', note:'避免鞋底泥土與種子帶入澳洲', qty:'完成', priority:'必帶' },
+    { id:'p3', name:'雨具防水狀態確認', note:'風雨濕冷很關鍵', qty:'完成', priority:'必帶' },
+    { id:'p4', name:'指甲修短 / 水泡貼準備', note:'多日徒步前很重要', qty:'完成', priority:'高' },
+    { id:'p5', name:'eSIM / 漫遊方案確認', note:'機場與轉場比較安心', qty:'完成', priority:'高' },
+  ]
+};
+
+const itineraryData = [
+  { date:'4/2 (四)', title:'台北 → 墨爾本', color:'#4a7c59', emoji:'✈️', detail:'國際線出發。<br><br>搭乘飛機從台北出發，飛往澳洲墨爾本，準備展開 Tasmania 登山之旅！' },
+  { date:'4/3 (五)', title:'墨爾本 → 朗瑟斯頓', color:'#4a7c59', emoji:'🛬', detail:'抵達塔州。<br><br>從墨爾本搭乘國內航班（4/3 國內航班）飛往 <strong>Launceston 朗瑟斯頓</strong>。落地後注意氣溫 9–19°C，早晚偏涼，不要只穿短袖！' },
+  { date:'4/4 (六)', title:'Launceston 裝備確認', color:'#7a8c3e', emoji:'🎒', detail:'Briefing 日。<br><br>在朗瑟斯頓進行出發前裝備確認、Step Briefing，並整理好健行包。好好休息，為明天開始的多日健行做準備。' },
+  { date:'4/5–4/10', title:'Overland Track 6日健行', color:'#c0603a', emoji:'⛰️', detail:'主行程：Overland Track！<br><br>從 <strong>Cradle Mountain 搖籃山</strong> 出發，完成完整縱走：<br>', huts:[
+    '① Barn Bluff Hut (413m, 7hrs)',
+    '② Pine Forest Moor (115m, 7hrs)',
+    '③ Pelion Hut (11km, 7hrs)',
+    '④ Kia Ora Hut (10km, 9hrs)',
+    '⑤ Windy Ridge Hut (10km, 5hrs)',
+  ] },
+  { date:'4/10 (五)', title:'健行結束 → Hobart', color:'#7bb8d4', emoji:'🏙️', detail:'換成城市模式！<br><br>完成 Overland Track 後抵達荷巴特（Hobart）。洗個熱水澡，換上城市裝，好好慶祝完成健行！' },
+  { date:'4/11 (六)', title:'Hobart 荷巴特遊覽', color:'#7bb8d4', emoji:'🦘', detail:'城市探索日。<br><br>在荷巴特自由活動，推薦探索 <strong>MONA 現代藝術博物館</strong>、薩拉曼卡市集（若是週六）、Battery Point 歷史區。<br><br><small>4/11–12 荷巴特搭荷巴特接駁</small>' },
+  { date:'4/12 (日)', title:'Hobart → 墨爾本 → 台北', color:'#4a7c59', emoji:'🏠', detail:'回程日。<br><br>從荷巴特出發，經墨爾本轉機返回台北。記得提前到機場辦理出境手續！' },
+  { date:'4/13 (一)', title:'抵達台北', color:'#4a7c59', emoji:'🎉', detail:'旅程圓滿結束！<br><br>安全抵達台北，帶著滿滿的 Tasmania 回憶回家 🦘🌿' },
+];
+
+// ─── STATE ──────────────────────────────────
+let checked = JSON.parse(localStorage.getItem('tas_checked') || '{}');
+
+// ─── RENDER ─────────────────────────────────
+function renderItem(item) {
+  const isChecked = !!checked[item.id];
+  return `<div class="check-item${isChecked?' checked':''}" id="ci-${item.id}" onclick="toggle('${item.id}')">
+    <div class="checkbox">${isChecked?'✓':''}</div>
+    <div class="item-info">
+      <div class="item-name">${item.name}</div>
+      ${item.note?`<div class="item-note">${item.note}</div>`:''}
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+      ${item.priority==='必帶'?'<span class="priority-must">必帶</span>':''}
+      <span class="item-qty">${item.qty}</span>
+    </div>
+  </div>`;
+}
+
+function renderAll() {
+  document.getElementById('carry-on-list').innerHTML = checklistData.carryOn.map(renderItem).join('');
+  document.getElementById('checked-list').innerHTML = checklistData.checked.map(renderItem).join('');
+  document.getElementById('hiking-list-1').innerHTML = checklistData.hiking1.map(renderItem).join('');
+  document.getElementById('hiking-list-2').innerHTML = checklistData.hiking2.map(renderItem).join('');
+  document.getElementById('city-list').innerHTML = checklistData.city.map(renderItem).join('');
+  document.getElementById('pre-list').innerHTML = checklistData.pre.map(renderItem).join('');
+  updateProgress();
+}
+
+function toggle(id) {
+  checked[id] = !checked[id];
+  localStorage.setItem('tas_checked', JSON.stringify(checked));
+  const el = document.getElementById('ci-'+id);
+  const cb = el.querySelector('.checkbox');
+  if (checked[id]) {
+    el.classList.add('checked');
+    cb.textContent = '✓';
+  } else {
+    el.classList.remove('checked');
+    cb.textContent = '';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = [...checklistData.carryOn, ...checklistData.checked,
+    ...checklistData.hiking1, ...checklistData.hiking2,
+    ...checklistData.city, ...checklistData.pre];
+  const total = all.length;
+  const done = all.filter(i => checked[i.id]).length;
+  document.getElementById('progress-text').textContent = `${done} / ${total} 完成`;
+  document.getElementById('progress-fill').style.width = (done/total*100)+'%';
+}
+
+function resetAll() {
+  if (!confirm('確定要重置所有勾選嗎？')) return;
+  checked = {};
+  localStorage.setItem('tas_checked', '{}');
+  renderAll();
+}
+
+// ─── ITINERARY ──────────────────────────────
+function renderItinerary() {
+  const el = document.getElementById('itinerary-list');
+  el.innerHTML = itineraryData.map((d,i) => `
+    <div class="day-card" id="day-${i}">
+      <div class="day-header" onclick="toggleDay(${i})">
+        <div class="day-dot" style="background:${d.color}20;border:2.5px solid ${d.color}">
+          <div class="day-num" style="color:${d.color}">${d.emoji}</div>
+        </div>
+        <div class="day-info">
+          <div class="day-title">${d.title}</div>
+          <div class="day-date">${d.date}</div>
+        </div>
+        <div class="day-arrow">▶</div>
+      </div>
+      <div class="day-body">
+        <div class="day-detail">${d.detail}
+          ${d.huts ? '<div class="hut-list">'+d.huts.map(h=>`<span class="hut-tag">${h}</span>`).join('')+'</div>' : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleDay(i) {
+  const el = document.getElementById('day-'+i);
+  el.classList.toggle('open');
+}
+
+// ─── TABS ───────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('visible');
+  event.target.classList.add('active');
+}
+
+// ─── INIT ───────────────────────────────────
+renderAll();
+renderItinerary();
+</script>
+</body>
+</html>
